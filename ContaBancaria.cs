@@ -52,6 +52,37 @@ namespace treino001
         {
            return transacoes.AsReadOnly();
         }
+        public bool Transferir(ContaBancaria contaDestino, decimal valor)
+        {
+            if (contaDestino == null)
+            { 
+                return false;
+            }
+
+            if (valor > Saldo || valor <= 0)
+            {
+                return false;
+            }
+
+            bool saque = Sacar(valor);
+            if (saque == false)
+            {
+                return false;
+            }
+            bool deposito = contaDestino.Depositar(valor);
+
+            if (deposito == false)
+            {
+                Depositar(valor);
+                return false;
+            }
+            else
+            {
+
+
+                return true;
+            }
+        }
         public decimal Consultar() => Saldo;
       
 

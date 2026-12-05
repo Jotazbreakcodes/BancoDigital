@@ -52,6 +52,10 @@ class Program
         var saldo = conta1.Consultar();
         Console.WriteLine($"Seu saldo é {saldo:C2}");
         Console.ReadKey();
+
+        var saldo2 = conta2.Consultar();
+        Console.WriteLine($"Seu saldo é {saldo2:C2}");
+        Console.ReadKey();
     }
     static void Sacar()
     {
@@ -127,7 +131,25 @@ class Program
     }
     static void Transferir()
     {
-
+        Console.WriteLine("Digite o valor de transferência:");
+        if(!decimal.TryParse(Console.ReadLine(), out decimal valor))
+        {
+            Console.WriteLine("Valor invalido");
+            Console.ReadKey();
+            return;
+        }
+       
+        bool transferencia = conta1.Transferir(conta2, valor);
+        if (transferencia == false)
+        {
+            Console.WriteLine("A transferência não foi realizada");
+            Console.ReadKey();
+        }
+        else
+        {
+            Console.WriteLine($"a transferência de {valor:C2} foi realizada");
+            Console.ReadKey();
+        }
 
     }
 }
