@@ -8,8 +8,8 @@ class Program
 {
 
     private static double saldoDestino = 500;
-    private static ContaBancaria conta1 = new ContaBancaria();
-    private static ContaBancaria conta2 = new ContaBancaria();
+    private static ContaBancaria conta1 = new ContaBancaria("Jeferson");
+    private static ContaBancaria conta2 = new ContaBancaria("Karina");
 
     static void Main()
     {
@@ -148,6 +148,8 @@ class Program
         else
         {
             Console.WriteLine($"a transferência de {valor:C2} foi realizada");
+            conta1.RegistrarTransacao($"{conta1.Nome} transferiu o valor {valor:C2} para a conta {conta2.Nome}");
+            conta2.RegistrarTransacao($"{conta1.Nome} transferiu {valor:C2} para a sua conta");
             Console.ReadKey();
         }
 
